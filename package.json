@@ -35,7 +35,7 @@
   "author": "@irookanji",
   "license": "ISC",
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "husky": "9.1.7",
