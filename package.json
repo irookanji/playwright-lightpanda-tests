@@ -37,9 +37,9 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.65.2",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "husky": "9.1.7",
-    "knip": "6.53.0",
+    "knip": "6.55.0",
     "typescript": "7.0.2"
   }
 }
