@@ -14,6 +14,7 @@ A modern end-to-end testing framework built with Playwright, TypeScript, and Pag
   - WebKit
 - **Runtime**: Bun
 - **Linting & Formatting**: Biome
+- **Git Hooks**: prek
 - **CI/CD**: GitHub Actions
 - **Containerization**: Docker
 
@@ -145,6 +146,7 @@ Tests automatically run on GitHub Actions:
 - `playwright.config.ts`: Main Playwright configuration
 - `docker-compose.yml`: Docker services configuration
 - `.github/workflows/playwright.yml`: CI/CD configuration
+- `prek.toml`: Git hook configuration for Biome and Knip
 
 ## Test Reports
 
@@ -161,3 +163,4 @@ Test reports are automatically generated and can be found in:
 - Use fixtures for common setup/teardown
 - Run `bun check:fix` before committing code
 - Keep code formatted and linted with Biome
+- Let the prek pre-commit hook run Biome on staged files and Knip on the project

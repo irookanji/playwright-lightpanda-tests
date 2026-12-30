@@ -20,7 +20,7 @@
     "lint:fix": "biome lint --write app pages fixtures tests tests-examples",
     "check": "biome check app pages fixtures tests tests-examples",
     "check:fix": "biome check --write app pages fixtures tests tests-examples",
-    "prepare": "husky"
+    "prepare": "git config --get core.hooksPath | grep -qx '.husky/_' && git config --unset core.hooksPath; prek install --force --hook-command './node_modules/.bin/prek'"
   },
   "keywords": [
     "playwright",
@@ -36,9 +36,9 @@
   "license": "ISC",
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@j178/prek": "0.6.2",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
-    "husky": "9.1.7",
     "knip": "6.58.0",
     "typescript": "7.1.2"
   }

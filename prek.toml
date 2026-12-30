@@ -1,0 +1,21 @@
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "biome"
+name = "biome check"
+language = "system"
+entry = "bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+files = { glob = ["**/*.{js,jsx,ts,tsx,json}"] }
+pass_filenames = true
+stage_fixed = true
+priority = 0
+
+[[repos.hooks]]
+id = "knip"
+name = "knip"
+language = "system"
+entry = "bun run knip"
+pass_filenames = false
+always_run = true
+priority = 10
