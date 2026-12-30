@@ -14,7 +14,8 @@ RUN curl -fsSL https://bun.sh/install | bash \
     && ln -s /usr/local/bin/bun /usr/local/bin/bunx
 
 # Install LightPanda
-RUN curl -L -o /usr/local/bin/lightpanda https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux \
+ARG LIGHTPANDA_VERSION=1.0.11
+RUN curl -fsSL -o /usr/local/bin/lightpanda "https://github.com/lightpanda-io/browser/releases/download/${LIGHTPANDA_VERSION}/lightpanda-x86_64-linux" \
     && chmod +x /usr/local/bin/lightpanda
 
 # Copy package.json and config files first for better caching

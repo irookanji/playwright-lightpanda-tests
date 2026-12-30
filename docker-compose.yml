@@ -16,7 +16,7 @@ services:
     tty: true
     stdin_open: true
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9222"]
+      test: ["CMD", "curl", "-f", "http://localhost:9222/json/version"]
       interval: 10s
       timeout: 5s
       retries: 5

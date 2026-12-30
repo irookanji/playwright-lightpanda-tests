@@ -6,6 +6,11 @@ on:
       - main
   pull_request:
 
+env:
+  LIGHTPANDA_VERSION: 1.0.11
+  LIGHTPANDA_HOST: 127.0.0.1
+  LIGHTPANDA_PORT: 9222
+
 jobs:
   test:
     strategy:
@@ -34,16 +39,35 @@ jobs:
 
       - name: Install LightPanda Browser
         run: |
-          curl -L -o lightpanda https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux
+          curl -fsSL -o lightpanda "https://github.com/lightpanda-io/browser/releases/download/${LIGHTPANDA_VERSION}/lightpanda-x86_64-linux"
           chmod +x ./lightpanda
+          ./lightpanda version
 
       - name: Start LightPanda and run tests
         run: |
-          ./lightpanda serve --remote-debugging-port=9222 &
+          ./lightpanda serve --host "${LIGHTPANDA_HOST}" --port "${LIGHTPANDA_PORT}" &
           LIGHTPANDA_PID=$!
-          sleep 5
+          trap 'kill "$LIGHTPANDA_PID" || true' EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl -fsS "http://${LIGHTPANDA_HOST}:${LIGHTPANDA_PORT}/json/version" >/dev/null; then
+              break
+            fi
+
+            if ! kill -0 "$LIGHTPANDA_PID" 2>/dev/null; then
+              echo "Lightpanda exited before becoming ready"
+              exit 1
+            fi
+
+            if [ "$attempt" -eq 30 ]; then
+              echo "Lightpanda did not become ready on ${LIGHTPANDA_HOST}:${LIGHTPANDA_PORT}"
+              exit 1
+            fi
+
+            sleep 1
+          done
+
           bunx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
-          kill $LIGHTPANDA_PID || true
 
       - name: Upload test results
         if: always()

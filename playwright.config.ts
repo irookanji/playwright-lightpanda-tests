@@ -36,13 +36,6 @@ export default defineConfig({
       name: 'lightpanda',
       use: {
         browserName: 'chromium',
-        connectOptions: {
-          wsEndpoint: 'ws://localhost:9222',
-          timeout: 60000,
-          headers: {
-            'User-Agent': 'Playwright',
-          },
-        },
         actionTimeout: 60000,
         navigationTimeout: 60000,
       },

@@ -1,4 +1,4 @@
-import { test } from '@playwright/test'
+import { test } from '../fixtures/base'
 
 test('has title', async ({ page }) => {
   await page.goto('https://forhemer.github.io/React-Todo-List/')
