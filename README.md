@@ -77,6 +77,9 @@ bun test:headed
 
 # Run with debugger
 bun test:debug
+
+# Compare Chromium and Lightpanda on the same suite
+bun run bench
 ```
 
 ## Code Quality with Biome
@@ -133,6 +136,8 @@ docker compose up lightpanda -d
 docker compose up tests
 ```
 
+The test container waits until Lightpanda reports healthy on `/json/version`.
+
 ### CI/CD
 
 Tests automatically run on GitHub Actions:
@@ -147,6 +152,7 @@ Tests automatically run on GitHub Actions:
 - `docker-compose.yml`: Docker services configuration
 - `.github/workflows/playwright.yml`: CI/CD configuration
 - `prek.toml`: Git hook configuration for Biome and Knip
+- `scripts/benchmark.ts`: Chromium vs Lightpanda timing and memory comparison
 
 ## Test Reports
 

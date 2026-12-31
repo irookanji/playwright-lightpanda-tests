@@ -1,10 +1,9 @@
 import { type Browser, test as base, chromium, expect } from '@playwright/test'
 
 import { Application } from '../app'
+import { getLightpandaWsEndpoint } from './lightpanda-endpoint'
 
 const LIGHTPANDA_PROJECT_NAME = 'lightpanda'
-const DEFAULT_LIGHTPANDA_HOST = '127.0.0.1'
-const DEFAULT_LIGHTPANDA_PORT = '9222'
 const LIGHTPANDA_CONNECT_TIMEOUT_MS = 60_000
 const SUPPORTED_BROWSER_NAMES = ['chromium', 'firefox', 'webkit'] as const
 
@@ -12,17 +11,6 @@ type SupportedBrowserName = (typeof SUPPORTED_BROWSER_NAMES)[number]
 
 const isSupportedBrowserName = (browserName: string): browserName is SupportedBrowserName =>
   SUPPORTED_BROWSER_NAMES.includes(browserName as SupportedBrowserName)
-
-const getLightpandaWsEndpoint = (): string => {
-  const explicitEndpoint = process.env.LIGHTPANDA_WS_ENDPOINT
-  if (explicitEndpoint) {
-    return explicitEndpoint
-  }
-
-  const host = process.env.LIGHTPANDA_HOST ?? DEFAULT_LIGHTPANDA_HOST
-  const port = process.env.LIGHTPANDA_PORT ?? DEFAULT_LIGHTPANDA_PORT
-  return `ws://${host}:${port}`
-}
 
 export const test = base.extend<{
   app: ReturnType<typeof Application>

@@ -9,8 +9,8 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "allowJs": true,
-    "types": ["node", "@playwright/test"]
+    "types": ["bun", "node", "@playwright/test"]
   },
-  "include": ["tests/**/*.ts", "playwright.config.ts"],
+  "include": ["tests/**/*.ts", "scripts/**/*.ts", "playwright.config.ts"],
   "exclude": ["node_modules"]
 }

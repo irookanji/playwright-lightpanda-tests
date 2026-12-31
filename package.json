@@ -14,12 +14,13 @@
     "test:webkit": "NODE_NO_WARNINGS=1 playwright test --project=webkit",
     "knip": "knip",
     "test:shard": "playwright test --shard=1/4",
-    "format": "biome format --write app pages fixtures tests tests-examples",
-    "format:check": "biome format app pages fixtures tests tests-examples",
-    "lint": "biome lint app pages fixtures tests tests-examples",
-    "lint:fix": "biome lint --write app pages fixtures tests tests-examples",
-    "check": "biome check app pages fixtures tests tests-examples",
-    "check:fix": "biome check --write app pages fixtures tests tests-examples",
+    "bench": "bun scripts/benchmark.ts",
+    "format": "biome format --write app pages fixtures scripts tests tests-examples",
+    "format:check": "biome format app pages fixtures scripts tests tests-examples",
+    "lint": "biome lint app pages fixtures scripts tests tests-examples",
+    "lint:fix": "biome lint --write app pages fixtures scripts tests tests-examples",
+    "check": "biome check app pages fixtures scripts tests tests-examples",
+    "check:fix": "biome check --write app pages fixtures scripts tests tests-examples",
     "prepare": "git config --get core.hooksPath | grep -qx '.husky/_' && git config --unset core.hooksPath; prek install --force --hook-command './node_modules/.bin/prek'"
   },
   "keywords": [
@@ -38,6 +39,7 @@
     "@biomejs/biome": "2.6.12",
     "@j178/prek": "0.6.2",
     "@playwright/test": "1.66.1",
+    "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "knip": "6.58.0",
     "typescript": "7.1.2"

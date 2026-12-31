@@ -17,10 +17,10 @@ services:
     stdin_open: true
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9222/json/version"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 2s
 
   tests:
     platform: linux/amd64
@@ -32,8 +32,9 @@ services:
       - LIGHTPANDA_HOST=lightpanda
       - LIGHTPANDA_PORT=9222
     depends_on:
-      - lightpanda
-    command: sh -c "sleep 10 && bun playwright test --project=lightpanda"
+      lightpanda:
+        condition: service_healthy
+    command: bun playwright test --project=lightpanda
 
 networks:
   test-network:
